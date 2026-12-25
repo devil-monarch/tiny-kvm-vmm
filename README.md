@@ -1,4 +1,5 @@
 # tiny-kvm-vmm
+[![Build tiny-kvm-vmm](https://github.com/devil-monarch/tiny-kvm-vmm/actions/workflows/build.yml/badge.svg)](https://github.com/devil-monarch/tiny-kvm-vmm/actions/workflows/build.yml)
 
 A minimal Type-2 x86 hypervisor (Virtual Machine Monitor) written from scratch in ~140 lines of C using the Linux `/dev/kvm` API.
 
