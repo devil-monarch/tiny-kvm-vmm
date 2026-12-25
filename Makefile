@@ -5,7 +5,7 @@ TARGET  := tiny_kvm_vmm
 all: $(TARGET)
 
 $(TARGET): vmm.c
-	$(CC)$(CFLAGS) -o $@ $<
+	$(CC) $(CFLAGS) -o $@ $<
 
 run: $(TARGET)
 	./$(TARGET)
