@@ -8,6 +8,7 @@
  *  - Running raw x86 guest instructions natively on Intel VT-x / AMD-V
  *  - Intercepting VM-Exits (KVM_EXIT_IO on serial port 0x3F8 & KVM_EXIT_HLT)
  */
+#define _GNU_SOURCE
 
 #include <errno.h>
 #include <fcntl.h>
