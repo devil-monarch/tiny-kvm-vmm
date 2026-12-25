@@ -1,3 +1,4 @@
 tiny_kvm_vmm
+tiny_kvm_vmm64
 *.o
 *.bin
