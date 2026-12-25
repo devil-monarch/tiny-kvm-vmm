@@ -1,2 +1,16 @@
 # tiny-kvm-vmm
-Minimal Type-2 x86 hypervisor in pure C using Linux /dev/kvm ioctls — boots a raw 16-bit guest in Ring 0 and handles COM1 KVM_EXIT_IO &amp; KVM_EXIT_HLT VM-Exits.
+
+A minimal Type-2 x86 hypervisor (Virtual Machine Monitor) written from scratch in ~140 lines of C using the Linux `/dev/kvm` API.
+
+## Architecture
+1. Opens `/dev/kvm` and verifies KVM API v12.
+2. Allocates 64 KB of host RAM via `mmap()` and maps it to Guest Physical Address `0x0` (`KVM_SET_USER_MEMORY_REGION`).
+3. Loads a raw 16-bit x86 guest payload at `0x1000`, configures flat real-mode segments (`KVM_SET_SREGS`), and sets `RIP = 0x1000`.
+4. Enters a hardware-accelerated `KVM_RUN` dispatch loop:
+   - Intercepts `OUT 0x3F8, AL` via `KVM_EXIT_IO` to emulate a COM1 UART serial console.
+   - Intercepts `HLT` via `KVM_EXIT_HLT` and dumps final vCPU register state (`RIP`, `RAX`, total VM-Exits).
+
+## Build & Run (Linux x86-64 with `/dev/kvm`)
+```bash
+make
+./tiny_kvm_vmm
