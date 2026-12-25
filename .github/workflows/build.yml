@@ -1,0 +1,13 @@
+name: Build tiny-kvm-vmm
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with strict flags
+        run: make
+      - name: Verify binary
+        run: file ./tiny_kvm_vmm
