@@ -1,16 +1,22 @@
-CC      := gcc
-CFLAGS  := -Wall -Wextra -Werror -O2 -std=c11
-TARGET  := tiny_kvm_vmm
+CC       := gcc
+CFLAGS   := -Wall -Wextra -Werror -O2 -std=c11
+TARGETS  := tiny_kvm_vmm tiny_kvm_vmm64
 
-all: $(TARGET)
+all: $(TARGETS)
 
-$(TARGET): vmm.c
+tiny_kvm_vmm: vmm.c
 	$(CC) $(CFLAGS) -o $@ $<
 
-run: $(TARGET)
-	./$(TARGET)
+tiny_kvm_vmm64: vmm64.c
+	$(CC) $(CFLAGS) -o $@ $<
+
+run: tiny_kvm_vmm
+	./tiny_kvm_vmm
+
+run64: tiny_kvm_vmm64
+	./tiny_kvm_vmm64
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGETS)
 
-.PHONY: all run clean
+.PHONY: all run run64 clean
